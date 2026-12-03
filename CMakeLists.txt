@@ -4,7 +4,9 @@ project(Miku_Light
     LANGUAGES C)
 
 add_executable(PROJECT_NAME 
-    main.c)
+    main.c
+    timer_setup.c
+    )
 
 set(PROJECT_EXECUTABLE ${PROJECT_NAME}.hex)
 

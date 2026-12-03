@@ -16,7 +16,7 @@ int main() {
     DDRB = (1 << PB4) | (1 << PB3)| (1 << PB1) | (1 << PB0);
     DDRB &= ~(1 << PB2);
 
-    PORTB = 0x00 | (1 << PB2); 
+    PORTB = (1 << PB2); 
 
     state_t state = OFF;
 
@@ -26,7 +26,7 @@ int main() {
         if(PINB & (1 << PB2)) {
             _delay_ms(200); // Debounce delay
             
-            
+
             if(PINB & (1 << PB2)){
                 
             }
