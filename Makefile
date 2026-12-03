@@ -1,0 +1,16 @@
+.PHONY: all build clean upload
+
+all: build
+
+build:
+	@echo "Building project..."
+	@cmake -B build -S . -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake
+	
+clean:
+	@echo "Cleaning build directory..."
+	@rmdir /s /q build
+	@mkdir build
+
+upload:
+	@echo "Uploading firmware..."
+	@cmake --build build --target upload
