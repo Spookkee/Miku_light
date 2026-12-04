@@ -28,7 +28,7 @@ int main() {
             
 
             if(PINB & (1 << PB2)){
-                
+                buttonPressed = true;
             }
         }
         

@@ -2,31 +2,31 @@
 #include <util/delay.h>
 #include <avr/interrupt.h>
 
-volatile uint32_t time_ms = 0;
+volatile uint32_t time_ms_g = 0;
 
 void timer_setup() {
     TCCR0A |= (1 << COM0A1) | (1 << COM0B1) | (1 << WGM00) | (1 << WGM01); // Set Timer/Counter Control Register A for Fast PWM mode
     TCCR0B |= (1 << CS01); // Set Timer/Counter Control Register B for prescaler 8
 
-    TCCR1 |= (1 << COM1B1) | (1 << CS12); // Set Timer/Counter Control Register A for Fast PWM mode
-    OCR1C = 124; // Set the top value for Timer1 to achieve 1ms overflow
+    TCCR1 |= (1 << COM1B1) | (1 << CS11) | (1 << CS10); // set prescaler to 4 and PWM on pin PB4
+    OCR1C = 249; // Set the top value for Timer1 to achieve 1ms overflow
 
     TIMSK |= (1 << OCIE1A) | (1 << TOIE1); // Enable Timer1 overflow interrupt
 
     sei();
 }
 
-uint32_t get_time_ms() {
+uint32_t getTimeMs() {
     uint32_t current_time;
     cli(); // Disable interrupts to ensure atomic read
-    current_time = time_ms;
+    current_time = time_ms_g;
     sei(); // Re-enable interrupts
     return current_time;
 }
 
 ISR(TIMER1_OVF_vect){
     cli();
-    time_ms++;
+    time_ms_g++;
     PORTB |= (1 << PB3);
     sei();
 }
