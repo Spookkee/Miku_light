@@ -20,15 +20,9 @@ CMAKE_ADDR2LINE:FILEPATH=CMAKE_ADDR2LINE-NOTFOUND
 //Path to a program.
 CMAKE_AR:FILEPATH=CMAKE_AR-NOTFOUND
 
-//Build type for single-configuration generators (Makefile Generators,
-// Ninja, etc.). Typical values: Debug, Release, RelWithDebInfo,
-// MinSizeRel; custom build types may also be defined.
-CMAKE_BUILD_TYPE:STRING=Debug
-
-//Full path to the compiler used for language <LANG>. Set by CMake
-// during compiler detection on the first configure; users may
-// override on the command line to select a specific toolchain.
-CMAKE_CXX_COMPILER:FILEPATH=C:/Users/lauka/Documents/Microcontroller files/avr8-gnu-toolchain-win32_x86_64/bin/avr-g++.exe
+//Choose the type of build, options are: None Debug Release RelWithDebInfo
+// MinSizeRel ...
+CMAKE_BUILD_TYPE:STRING=
 
 //Full path to the compiler used for language <LANG>. Set by CMake
 // during compiler detection on the first configure; users may
@@ -70,11 +64,6 @@ CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
 
 //Enable/Disable output of build database during the build.
 CMAKE_EXPORT_BUILD_DATABASE:BOOL=
-
-//Enable output of a compile_commands.json file listing the exact
-// compiler invocation for each translation unit. Implemented by
-// the Makefile and Ninja generators; ignored elsewhere.
-CMAKE_EXPORT_COMPILE_COMMANDS:BOOL=TRUE
 
 //Value Computed by CMake.
 CMAKE_FIND_PACKAGE_REDIRECTS_DIR:STATIC=C:/Users/lauka/Documents/Microcontroller_files/ATTiny85/Miku_Light/build/CMakeFiles/pkgRedirects
@@ -201,7 +190,7 @@ Miku_Light_BINARY_DIR:STATIC=C:/Users/lauka/Documents/Microcontroller_files/ATTi
 Miku_Light_IS_TOP_LEVEL:STATIC=ON
 
 //Value Computed by CMake
-Miku_Light_SOURCE_DIR:STATIC=C:/Users/lauka/Documents/Microcontroller_files/ATTiny85/Miku_Light
+Miku_Light_SOURCE_DIR:STATIC=C:/Users/lauka/Documents/Microcontroller_files/ATTiny85/Miku_Light/src
 
 
 ########################
@@ -273,7 +262,7 @@ CMAKE_GENERATOR_PLATFORM:INTERNAL=
 CMAKE_GENERATOR_TOOLSET:INTERNAL=
 //Source directory with the top level CMakeLists.txt file for this
 // project
-CMAKE_HOME_DIRECTORY:INTERNAL=C:/Users/lauka/Documents/Microcontroller_files/ATTiny85/Miku_Light
+CMAKE_HOME_DIRECTORY:INTERNAL=C:/Users/lauka/Documents/Microcontroller_files/ATTiny85/Miku_Light/src
 //ADVANCED property for variable: CMAKE_LINKER
 CMAKE_LINKER-ADVANCED:INTERNAL=1
 //Name of CMakeLists files to read

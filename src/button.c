@@ -1,20 +1,14 @@
 #include <avr/io.h>
-#include <util/delay.h>
 #include <avr/interrupt.h>
 #include "button.h"
-#include "timer_setup.h"
+#include "PWM_and_timer_setup.h"
 #include <stdint.h>
+#include <stdbool.h>
 
 #define LONG_PRESS_DURATION 2000
 #define DEBOUNCE_DURATION 200
 
 last_time_pressed_g = 0;
-
-typedef enum {
-    NO_PRESS,
-    SHORT_PRESS,
-    LONG_PRESS
-} button_state_t;
 
 button_state_t checkButtonPress() {
     static bool waiting = false;
@@ -44,6 +38,3 @@ button_state_t checkButtonPress() {
     }
 
 }
-
-
-

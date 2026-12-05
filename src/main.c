@@ -1,16 +1,5 @@
 #include "main.h"
 
-typedef enum {
-    OFF,
-    MIKU,
-    LEN,
-    RIN,
-    LUKA,
-    MEIKO,
-    KAITO,
-    ALL
-} state_t;
-
 int main() {
     // Set PORTB as output except for PB2 which is input
     DDRB = (1 << PB4) | (1 << PB3)| (1 << PB1) | (1 << PB0);
@@ -23,39 +12,79 @@ int main() {
     while (1) {
 
         //cycle through states when button is pressed
-        if(PINB & (1 << PB2)) {
-            _delay_ms(200); // Debounce delay
-            
+        button_state_t button_state = checkButtonPress(); 
 
-            if(PINB & (1 << PB2)){
-                buttonPressed = true;
-            }
+        switch (button_state){
+            case NO_PRESS:
+                break;
+            
+            case SHORT_PRESS:
+                if(state == OFF){break;}
+
+                state++;
+                if (state > ALL){
+                    state = MIKU;
+                }
+                break;
+
+            case LONG_PRESS:
+                if(state == OFF){
+                    state = MIKU;
+                    break;
+                }
+                state = OFF;
+                break;
         }
         
         switch (state) {
             case OFF:
-                
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
+                // EXTRA: turn off the cpu
                 break;
             case MIKU:
-
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case LEN:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case RIN:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case LUKA:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case MEIKO:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case KAITO:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
             case ALL:
-                
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
+                PWMWrite();
                 break;
         }
     }

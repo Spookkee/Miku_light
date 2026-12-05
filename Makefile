@@ -4,7 +4,7 @@ all: build
 
 build:
 	@echo "Building project..."
-	@cmake -B build -S . -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake
+	@cmake -B build -S src -G Ninja -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake
 	
 clean:
 	@echo "Cleaning build directory..."
