@@ -5,13 +5,14 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define LONG_PRESS_DURATION 2000
-#define DEBOUNCE_DURATION 200
+#define LONG_PRESS_DURATION 1000
+#define DEBOUNCE_DURATION 100
 
 last_time_pressed_g = 0;
 
 button_state_t checkButtonPress() {
     static bool waiting = false;
+    static bool long_pressed = false;
     uint32_t now = getTimeMs();
 
     if(!waiting){
@@ -29,11 +30,16 @@ button_state_t checkButtonPress() {
 
     if(now - last_time_pressed_g >= LONG_PRESS_DURATION) { 
         waiting = false;
-        return LONG_PRESS;
+        if(!long_pressed){
+          long_pressed = true;
+          return LONG_PRESS;
+        }
+        return NO_PRESS;
     }
 
-    if((PINB & (1 << PB2))){
+    if((PINB & (1 << PB2)) && !long_pressed){
         waiting = false;
+        long_pressed = false;
         return SHORT_PRESS;
     }
 
