@@ -1,8 +1,13 @@
 #include "main.h"
 
+#define GREEN PB0
+#define WHITE PB1
+#define BLUE PB3
+#define RED PB4
+
 int main() {
     // Set PORTB as output except for PB2 which is input
-    DDRB = (1 << PB4) | (1 << PB3)| (1 << PB1) | (1 << PB0);
+    DDRB = (1 << RED) | (1 << BLUE)| (1 << WHITE) | (1 << GREEN);
     DDRB &= ~(1 << PB2);
 
     PORTB = (1 << PB2); 
@@ -38,53 +43,53 @@ int main() {
         
         switch (state) {
             case OFF:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 0);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 0);
+                PWMWrite(RED, 0);
                 // EXTRA: turn off the cpu
                 break;
             case MIKU:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 140);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 160);
+                PWMWrite(RED, 0);
                 break;
             case LEN:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 140);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 0);
+                PWMWrite(RED, 116);
                 break;
             case RIN:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 46);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 0);
+                PWMWrite(RED, 114);
                 break;
             case LUKA:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 14);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 32);
+                PWMWrite(RED, 99);
                 break;
             case MEIKO:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 0);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 0);
+                PWMWrite(RED, 98);
                 break;
             case KAITO:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 0);
+                PWMWrite(WHITE, 0);
+                PWMWrite(BLUE, 166);
+                PWMWrite(RED, 0);
                 break;
             case ALL:
-                PWMWrite(PB0, 0);
-                PWMWrite(PB1, 0);
-                PWMWrite(PB3, 0);
-                PWMWrite(PB4, 0);
+                PWMWrite(GREEN, 0);
+                PWMWrite(WHITE, 152);
+                PWMWrite(BLUE, 0);
+                PWMWrite(RED, 0);
                 break;
         }
     }
