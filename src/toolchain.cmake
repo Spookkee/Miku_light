@@ -7,10 +7,13 @@ set(CMAKE_C_COMPILER "avr-gcc")
 # Find the other AVR tools
 find_program(AVR_OBJCOPY avr-objcopy)
 find_program(AVR_SIZE avr-size)
+find_program(UPLOAD avrdude)
 
 # Define your chip and clock speed
 set(AVR_MCU "attiny85")
-set(AVR_F_CPU "1000000UL")
+set(AVR_F_CPU "8000000UL")
+
+set(COM_PORT COM6)
 
 set(AVR_C_FLAGS "-Os -mmcu=${AVR_MCU} -DF_CPU=${AVR_F_CPU} -Wall")
 

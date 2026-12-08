@@ -24,7 +24,7 @@ add_custom_command(TARGET ${PROJECT_EXECUTABLE} POST_BUILD
     )
 
 add_custom_target(upload
-    COMMAND "${UPLOAD} -c arduino_as_isp -p ${AVR_MCU} -U flash:w:${CMAKE_CURRENT_BINARY_DIR}/Miku_Light.hex:i"
+    COMMAND ${UPLOAD} -c arduino_as_isp -p ${AVR_MCU} -P ${COM_PORT} -U flash:w:${PROJECT_NAME}.hex:i
     DEPENDS ${PROJECT_EXECUTABLE}
     COMMENT "Uploading Miku_Light.hex to ATTiny85"
     VERBATIM

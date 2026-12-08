@@ -1,6 +1,7 @@
 #include <avr/io.h>
 #include <util/delay.h>
 #include <avr/interrupt.h>
+#include <stdint.h>
 #include <stdbool.h>
 
 volatile uint32_t time_ms_g = 0;

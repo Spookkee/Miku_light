@@ -8,7 +8,7 @@
 #define LONG_PRESS_DURATION 1000
 #define DEBOUNCE_DURATION 50
 
-last_time_pressed_g = 0;
+uint32_t last_time_pressed_g = 0;
 
 button_state_t checkButtonPress() {
     static bool waiting = false;
@@ -42,5 +42,5 @@ button_state_t checkButtonPress() {
         long_pressed = false;
         return SHORT_PRESS;
     }
-
+    return NO_PRESS;
 }
