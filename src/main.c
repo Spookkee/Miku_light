@@ -45,46 +45,46 @@ int main() {
                 // EXTRA: turn off the cpu
                 break;
             case MIKU:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case LEN:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case RIN:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case LUKA:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case MEIKO:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case KAITO:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
             case ALL:
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
-                PWMWrite();
+                PWMWrite(PB0, 0);
+                PWMWrite(PB1, 0);
+                PWMWrite(PB3, 0);
+                PWMWrite(PB4, 0);
                 break;
         }
     }
