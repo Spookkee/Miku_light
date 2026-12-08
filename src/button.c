@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define LONG_PRESS_DURATION 1000
+#define LONG_PRESS_DURATION 700
 #define DEBOUNCE_DURATION 50
 
 uint32_t last_time_pressed_g = 0;

@@ -13,7 +13,7 @@ void timer_setup() {
     TCCR1 |= (1 << COM1B1) | (1 << COM1B0) | (1 << CS11) | (1 << CS10); // set prescaler to 4 and PWM on pin PB4
     OCR1C = 249; // Set the top value for Timer1 to achieve 1ms overflow
 
-    TIMSK |= (1 << OCIE1A) | (1 << TOIE1); // Enable Timer1 overflow interrupt
+    TIMSK = (1 << OCIE1A) | (1 << TOIE1); // Enable Timer1 overflow interrupt
 
     sei();
 }
@@ -86,12 +86,12 @@ uint32_t getTimeMs() {
 ISR(TIMER1_OVF_vect){
     cli();
     time_ms_g++;
-    PORTB &= ~(1 << PB3);
+    //PORTB &= ~(1 << PB3);
     sei();
 }
 
 ISR(TIMER1_COMPA_vect){
     cli();
-    PORTB |= (1 << PB3); // Toggle PB3 on compare match
+    //PORTB |= (1 << PB3); // Toggle PB3 on compare match
     sei();
 }
