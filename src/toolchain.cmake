@@ -1,8 +1,8 @@
 # Set the target system to Generic for embedded/bare-metal
 set(CMAKE_SYSTEM_NAME Generic)
 
-# Specify the cross-compilers
-set(CMAKE_C_COMPILER "avr-gcc")
+# # Specify the cross-compilers
+# set(CMAKE_C_COMPILER avr-gcc)
 
 # Find the other AVR tools
 find_program(AVR_OBJCOPY avr-objcopy)
