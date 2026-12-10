@@ -16,7 +16,7 @@ button_state_t checkButtonPress(uint8_t button_pin) {
     uint32_t now = getTimeMs();
 
     if(!waiting){
-        if(!(PINB & (1 << button_pin))){
+        if((PINB & (1 << button_pin))){
            return NO_PRESS;
         }
         last_time_pressed_g = now;
@@ -37,7 +37,7 @@ button_state_t checkButtonPress(uint8_t button_pin) {
         return NO_PRESS;
     }
 
-    if(!(PINB & (1 << button_pin)) && !long_pressed){
+    if(PINB & (1 << button_pin) && !long_pressed){
         waiting = false;
         long_pressed = false;
         return SHORT_PRESS;
