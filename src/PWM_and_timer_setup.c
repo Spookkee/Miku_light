@@ -1,6 +1,4 @@
-#include <avr/io.h>
-#include <avr/interrupt.h>
-#include <stdbool.h>
+#include "PWM_and_timer_setup.h"
 
 volatile uint32_t time_ms_g = 0;
 

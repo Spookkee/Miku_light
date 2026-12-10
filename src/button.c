@@ -1,9 +1,4 @@
-#include <avr/io.h>
-#include <avr/interrupt.h>
 #include "button.h"
-#include "PWM_and_timer_setup.h"
-#include <stdint.h>
-#include <stdbool.h>
 
 #define LONG_PRESS_DURATION 700
 #define DEBOUNCE_DURATION 50

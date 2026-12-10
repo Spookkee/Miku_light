@@ -1,6 +1,12 @@
 #ifndef BUTTON_H
 #define BUTTON_H
 
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include "PWM_and_timer_setup.h"
+
 typedef enum {
     NO_PRESS,
     SHORT_PRESS,
