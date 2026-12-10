@@ -90,11 +90,8 @@ uint32_t getTimeMs() {
 
 ISR(TIMER1_OVF_vect){
     time_ms_g++;
-    PORTB ^= (1 << PB3);
 }
 
 ISR(TIMER1_COMPA_vect){
-    cli();
     PORTB |= (1 << PB3); // Toggle PB3 on compare match
-    sei();
 }

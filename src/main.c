@@ -22,10 +22,11 @@ int main() {
 
     while (1) {
 
-        // uint32_t now = getTimeMs();
-        // if(now - last_time >= 1000){
-        //     PORTB ^= (1 << BLUE); 
-        // }
+        uint32_t now = getTimeMs();
+        if(now - last_time >= 1000){
+            PORTB ^= (1 << BLUE); 
+            last_time = now;
+        }
 
         // Cycle through states when button is pressed
         // button_state_t button_state = checkButtonPress(BUTTON); 
