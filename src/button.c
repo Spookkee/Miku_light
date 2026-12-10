@@ -3,7 +3,7 @@
 #define LONG_PRESS_DURATION 700
 #define DEBOUNCE_DURATION 50
 
-uint32_t last_time_pressed_g = 0;
+static uint32_t last_time_pressed_g = 0;
 
 button_state_t checkButtonPress(uint8_t button_pin) {
     static bool waiting = false;
@@ -32,7 +32,7 @@ button_state_t checkButtonPress(uint8_t button_pin) {
         return NO_PRESS;
     }
 
-    if(PINB & (1 << button_pin) && !long_pressed){
+    if((PINB & (1 << button_pin)) && !long_pressed){
         waiting = false;
         long_pressed = false;
         return SHORT_PRESS;

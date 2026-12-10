@@ -1,6 +1,6 @@
 #include "PWM_and_timer_setup.h"
 
-volatile uint32_t time_ms_g = 0;
+static volatile uint32_t time_ms_g = 0;
 
 void timer_setup() {
     //Set up the compare match registers to be at the top in order to drive the LEDs low
@@ -22,7 +22,7 @@ void timer_setup() {
 }
 
 bool PWMWrite(uint8_t pin, uint8_t value){
-    uint8_t PWM_value = 250 - value;
+    uint8_t PWM_value = 0xFF - value;
 
     switch(pin){
         case PB0:
