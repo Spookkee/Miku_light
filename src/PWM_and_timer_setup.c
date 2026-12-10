@@ -1,11 +1,16 @@
 #include <avr/io.h>
-#include <util/delay.h>
 #include <avr/interrupt.h>
 #include <stdbool.h>
 
 volatile uint32_t time_ms_g = 0;
 
 void timer_setup() {
+    //Set up the compare match registers to be at the top in order to drive the LEDs low
+    OCR0A = 0xFF;
+    OCR0B = 0xFF;
+    OCR1A = 249;
+    OCR1B = 249;
+
     TCCR0A |= (1 << COM0A1) | (1 << COM0B1) | (1 << COM0A0) | (1 << COM0B0) | (1 << WGM00) | (1 << WGM01); // Set Timer/Counter Control Register A for Fast PWM mode
     TCCR0B |= (1 << CS01); // Set Timer/Counter Control Register B for prescaler 8
 
@@ -13,7 +18,7 @@ void timer_setup() {
     GTCCR = (1 << PWM1B) | (1 << COM1B1) | (1 << COM1B0);
     OCR1C = 249; // Set the top value for Timer1 to achieve 1ms overflow
 
-    TIMSK |= (1 << OCIE1A) | (1 << TOIE1); // Enable Timer1 overflow interrupt
+    TIMSK |= (1 << TOIE1); // Enable Timer1 overflow interrupt (1 << OCIE1A)
 
     sei();
 }
@@ -23,8 +28,7 @@ bool PWMWrite(uint8_t pin, uint8_t value){
 
     switch(pin){
         case PB0:
-            PWM_value >>= 1;
-            if(PWM_value >= 125){
+            if(PWM_value > 0xFF){
                 return false;
             }
             if(PWM_value <= 0){
@@ -36,8 +40,7 @@ bool PWMWrite(uint8_t pin, uint8_t value){
             return true;
 
         case PB1:
-            PWM_value >>= 1;
-            if(PWM_value >= 125){
+            if(PWM_value > 0xFF){
                 return false;
             }
             if(PWM_value <= 0){
@@ -79,17 +82,15 @@ bool PWMWrite(uint8_t pin, uint8_t value){
 
 uint32_t getTimeMs() {
     uint32_t current_time;
-    cli(); // Disable interrupts to ensure atomic read
+    cli();
     current_time = time_ms_g;
-    sei(); // Re-enable interrupts
+    sei();
     return current_time;
 }
 
 ISR(TIMER1_OVF_vect){
-    cli();
     time_ms_g++;
-    PORTB &= ~(1 << PB3);
-    sei();
+    PORTB ^= (1 << PB3);
 }
 
 ISR(TIMER1_COMPA_vect){

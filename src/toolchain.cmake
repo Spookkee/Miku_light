@@ -11,7 +11,7 @@ find_program(UPLOAD avrdude)
 
 # Define your chip and clock speed
 set(AVR_MCU "attiny85")
-set(AVR_F_CPU "8000000UL")
+set(AVR_F_CPU "1000000UL")
 
 set(COM_PORT COM6)
 

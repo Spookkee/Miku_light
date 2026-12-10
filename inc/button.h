@@ -7,6 +7,6 @@ typedef enum {
     LONG_PRESS
 } button_state_t;
 
-button_state_t checkButtonPress(); 
+button_state_t checkButtonPress(uint8_t button_pin); 
 
 #endif

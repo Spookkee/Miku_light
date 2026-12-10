@@ -4,47 +4,54 @@
 #define WHITE PB1
 #define BLUE PB3
 #define RED PB4
+#define BUTTON PB2
 
 #define DEBUG PB5
 
 int main() {
     // Set PORTB as output except for PB2 which is input
-    DDRB = (1 << RED) | (1 << BLUE)| (1 << WHITE) | (1 << GREEN) | (1 << DEBUG);
-    DDRB &= ~(1 << PB2);
+    DDRB = (1 << RED) | (1 << BLUE)| (1 << WHITE) | (1 << GREEN);
+    DDRB &= ~(1 << BUTTON);
 
-    PORTB = (1 << PB2); 
-    PORTB &= ~(1 << DEBUG); 
+    PORTB = (1 << BUTTON); 
     timer_setup();
 
     state_t state = OFF;
 
+    uint32_t last_time = 0;
+
     while (1) {
 
-        //cycle through states when button is pressed
-        button_state_t button_state = checkButtonPress(); 
+        // uint32_t now = getTimeMs();
+        // if(now - last_time >= 1000){
+        //     PORTB ^= (1 << BLUE); 
+        // }
 
-        switch (button_state){
-            case NO_PRESS:
-                break;
+        // Cycle through states when button is pressed
+        // button_state_t button_state = checkButtonPress(BUTTON); 
+
+        // switch (button_state){
+        //     case NO_PRESS:
+        //         break;
             
-            case SHORT_PRESS:
-                if(state == OFF){break;}
+        //     case SHORT_PRESS:
+        //         if(state == OFF){break;}
 
-                state++;
-                if (state > ALL){
-                    state = MIKU;
-                }
-                break;
+        //         state++;
+        //         if (state > ALL){
+        //             state = MIKU;
+        //         }
+        //         break;
 
-            case LONG_PRESS:
-                if(state == OFF){
-                    state = MIKU;
-                    break;
-                }
-                state = OFF;
-                PORTB |= (1<<DEBUG);
-                break;
-        }
+        //     case LONG_PRESS:
+        //         if(state == OFF){
+        //             state = MIKU;
+        //             break;
+        //         }
+        //         state = OFF;
+        //         PORTB |= (1 << BLUE);
+        //         break;
+        // }
         
         // switch (state) {
         //     case OFF:

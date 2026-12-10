@@ -11,6 +11,6 @@ clean:
 	@rmdir /s /q build
 	@mkdir build
 
-upload:
-	@echo "Uploading firmware..."
+compile:
+	@echo "Compiling and uploading firmware..."
 	@cmake --build build --target upload
