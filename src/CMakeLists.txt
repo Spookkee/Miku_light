@@ -35,4 +35,4 @@ add_custom_target(disassemble
     DEPENDS ${PROJECT_EXECUTABLE}
     COMMENT "Disassembling Miku_Light.hex..."
     VERBATIM
-    )
+)

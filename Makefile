@@ -14,3 +14,7 @@ clean:
 compile:
 	@echo "Compiling and uploading firmware..."
 	@cmake --build build --target upload
+
+disassemble:
+	@echo "Compiling and disassembling firmware..."
+	@cmake --build build --target disassemble
