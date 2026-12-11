@@ -7,6 +7,7 @@ set(CMAKE_SYSTEM_NAME Generic)
 # Find the other AVR tools
 find_program(AVR_OBJCOPY avr-objcopy)
 find_program(AVR_SIZE avr-size)
+find_program(AVR_OBJDUMP avr-objdump)
 find_program(UPLOAD avrdude)
 
 # Define your chip and clock speed

@@ -7,7 +7,7 @@ void timer_setup() {
     OCR1A = 249;
 
     TCCR0A |= (1 << COM0A1) | (1 << COM0B1) | (1 << WGM00) | (1 << WGM01); // Set Timer/Counter Control Register A for Fast PWM mode
-    TCCR0B |= (1 << CS01); // Set Timer/Counter Control Register B for prescaler 8
+    TCCR0B |= (1 << CS00); // Set Timer/Counter Control Register B for prescaler 8
 
     TCCR1 = (1 << CTC1) | (1 << CS11) | (1 << CS10); // set prescaler to 4 and PWM on pin PB4
     GTCCR = (1 << PWM1B) | (1 << COM1B1);

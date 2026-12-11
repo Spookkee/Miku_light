@@ -29,3 +29,10 @@ add_custom_target(upload
     COMMENT "Uploading Miku_Light.hex to ATTiny85"
     VERBATIM
     )
+
+add_custom_target(disassemble
+    COMMAND ${AVR_OBJDUMP} -d $<TARGET_FILE:${PROJECT_EXECUTABLE}>
+    DEPENDS ${PROJECT_EXECUTABLE}
+    COMMENT "Disassembling Miku_Light.hex..."
+    VERBATIM
+    )

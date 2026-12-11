@@ -77,8 +77,8 @@ int main() {
                 case LUKA:
                     PWMWrite(GREEN, 14);
                     PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 29);
-                    PWMWrite(RED, 90);
+                    PWMWrite(BLUE, 32);
+                    PWMWrite(RED, 99);
                     break;
                 case MEIKO:
                     PWMWrite(GREEN, 0);
