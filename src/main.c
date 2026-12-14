@@ -46,6 +46,7 @@ int main() {
                 
                 case SUPER_LONG_PRESS:
                     secret_miku_mode = !secret_miku_mode;
+                    state = MIKU;
                     break;
             }
 
@@ -53,61 +54,60 @@ int main() {
             
             switch (state) {
                 case OFF:
-                    PWMWrite(GREEN, 0);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 0);
-                    PWMWrite(RED, 0);
-                    // EXTRA: turn off the cpu
+                        PWMWrite(GREEN, 0);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 0);
+                        PWMWrite(RED, 0);
                     break;
                 case MIKU:
-                    if(secret_miku_mode){
-                        PWMWrite(GREEN, 140);
-                        PWMWrite(WHITE, 0);
-                        PWMWrite(BLUE, 160);
-                        PWMWrite(RED, 0);
-                    }
-                    else{
-                        PWMWrite(GREEN, 160);
-                        PWMWrite(WHITE, 0);
-                        PWMWrite(BLUE, 7);
-                        PWMWrite(RED, 0);
-                    }
+                        if(secret_miku_mode){
+                            PWMWrite(GREEN, 140);
+                            PWMWrite(WHITE, 0);
+                            PWMWrite(BLUE, 160);
+                            PWMWrite(RED, 0);
+                        }
+                        else{
+                            PWMWrite(GREEN, 160);
+                            PWMWrite(WHITE, 0);
+                            PWMWrite(BLUE, 7);
+                            PWMWrite(RED, 0);
+                        }
                     break;
                 case LEN:
-                    PWMWrite(GREEN, 140);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 0);
-                    PWMWrite(RED, 116);
+                        PWMWrite(GREEN, 140);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 0);
+                        PWMWrite(RED, 116);
                     break;
                 case RIN:
-                    PWMWrite(GREEN, 46);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 0);
-                    PWMWrite(RED, 114);
+                        PWMWrite(GREEN, 46);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 0);
+                        PWMWrite(RED, 114);
                     break;
                 case LUKA:
-                    PWMWrite(GREEN, 14);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 32);
-                    PWMWrite(RED, 99);
+                        PWMWrite(GREEN, 14);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 32);
+                        PWMWrite(RED, 99);
                     break;
                 case MEIKO:
-                    PWMWrite(GREEN, 0);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 0);
-                    PWMWrite(RED, 98);
+                        PWMWrite(GREEN, 0);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 0);
+                        PWMWrite(RED, 98);
                     break;
                 case KAITO:
-                    PWMWrite(GREEN, 0);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 190);
-                    PWMWrite(RED, 0);
+                        PWMWrite(GREEN, 0);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 190);
+                        PWMWrite(RED, 0);
                     break;
                 case ALL:
-                    PWMWrite(GREEN, 0);
-                    PWMWrite(WHITE, 170);
-                    PWMWrite(BLUE, 0);
-                    PWMWrite(RED, 0);
+                        PWMWrite(GREEN, 0);
+                        PWMWrite(WHITE, 170);
+                        PWMWrite(BLUE, 0);
+                        PWMWrite(RED, 0);
                     break;
             }
         }
