@@ -6,8 +6,6 @@
 #define RED PB4
 #define BUTTON PB2
 
-#define DEBUG PB5
-
 int main() {
     // Set PORTB as output except for PB2 which is input
     DDRB = (1 << RED) | (1 << BLUE)| (1 << WHITE) | (1 << GREEN);
@@ -18,6 +16,7 @@ int main() {
     timer_setup();
 
     state_t state = OFF;
+    bool secret_miku_mode = false;
 
     while (1) {
 
@@ -44,6 +43,10 @@ int main() {
                     }
                     state = OFF;
                     break;
+                
+                case SUPER_LONG_PRESS:
+                    secret_miku_mode = !secret_miku_mode;
+                    break;
             }
 
             // Keep in mind the LEDs on the test jig are 10% higher than what will be on the pcb so expect darker colours
@@ -57,10 +60,18 @@ int main() {
                     // EXTRA: turn off the cpu
                     break;
                 case MIKU:
-                    PWMWrite(GREEN, 140);
-                    PWMWrite(WHITE, 0);
-                    PWMWrite(BLUE, 160);
-                    PWMWrite(RED, 0);
+                    if(secret_miku_mode){
+                        PWMWrite(GREEN, 140);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 160);
+                        PWMWrite(RED, 0);
+                    }
+                    else{
+                        PWMWrite(GREEN, 160);
+                        PWMWrite(WHITE, 0);
+                        PWMWrite(BLUE, 7);
+                        PWMWrite(RED, 0);
+                    }
                     break;
                 case LEN:
                     PWMWrite(GREEN, 140);
