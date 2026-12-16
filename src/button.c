@@ -43,9 +43,7 @@ button_state_t checkButtonPress(uint8_t button_pin) {
             break;
 
         case HELD_LONG:
-            if(debounce_confirmed(button_released, false)){
-                state = IDLE;
-            }
+            if(debounce_confirmed(button_released, false)) state = IDLE;
 
             if(!long_pressed){
                 long_pressed = true;
@@ -56,9 +54,7 @@ button_state_t checkButtonPress(uint8_t button_pin) {
             break;
 
         case HELD_SUPER_LONG:
-            if(debounce_confirmed(button_released, false)){
-                state = IDLE;
-            }
+            if(debounce_confirmed(button_released, false)) state = IDLE;
 
             if(!super_long_pressed){
                 super_long_pressed = true;
@@ -78,23 +74,22 @@ static bool debounce_confirmed(bool button_released, bool checking_for_press){
 
     static bool button_release_detected;
 
-    if(button_released){
+    if(!button_released){
 
-        if(!button_release_detected) {
-            if(checking_for_press) last_time_pressed = now;
+        if(release_time_diff > DEBOUNCE_DURATION) button_release_detected = false;
 
-            last_time_released = now;
-            button_release_detected = true;
-        }
-        else if(release_time_diff > DEBOUNCE_DURATION){
-            button_release_detected = false;
-            return true;
-        }
+        return false;    
     }
 
-    if(release_time_diff > DEBOUNCE_DURATION){
+    if(!button_release_detected) {
+
+        if(checking_for_press) last_time_pressed = now;
+
+        last_time_released = now;
+        button_release_detected = true;
+    }
+    else if(release_time_diff > DEBOUNCE_DURATION){
         button_release_detected = false;
+        return true;
     }
-
-    return false;
 }
