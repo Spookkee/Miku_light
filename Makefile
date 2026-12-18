@@ -8,7 +8,7 @@ build:
 	
 clean:
 	@echo "Cleaning build directory..."
-	@rmdir /s /q build
+	@rm -rf build
 	@mkdir build
 
 compile:
